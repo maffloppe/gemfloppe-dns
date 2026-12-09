@@ -1,6 +1,6 @@
 # Gemfloppe DNS catalog
 
-`dns-catalog.json` is the resolver list the Gemfloppe app reads at startup and once a day. The app verifies `dns-catalog.sig` with the Ed25519 key in `public-key.pem`, caches the last good copy on the phone, and falls back to its bundled list when the fetch or the signature fails.
+`dns-catalog.json` is the resolver list the Gemfloppe app reads at startup and once a day. The app verifies `dns-catalog.sig` with the RSA-2048 key in `public-key.pem`, caches the last good copy on the phone, and falls back to its bundled list when the fetch or the signature fails.
 
 ## Format
 
@@ -32,7 +32,7 @@
 
 ## Signing
 
-CI signs every change to `dns-catalog.json` with the `DNS_CATALOG_SIGNING_KEY` secret and commits `dns-catalog.sig`. The private key never enters this repository. To rotate the key, replace `public-key.pem`, update the app's embedded key, and set a new secret.
+CI signs every change to `dns-catalog.json` with RSA-2048/SHA256 and the `DNS_CATALOG_SIGNING_KEY` secret, then commits `dns-catalog.sig`. The private key never enters this repository. To rotate the key, replace `public-key.pem`, update the app's embedded key, and set a new secret.
 
 The app reads both files from the GitHub contents API on branch `main`:
 

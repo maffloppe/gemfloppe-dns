@@ -22,9 +22,9 @@ jobs:
           KEY: ${{ secrets.DNS_CATALOG_SIGNING_KEY }}
         run: |
           printf '%s' "$KEY" > /tmp/key.pem
-          openssl pkeyutl -sign -rawin -inkey /tmp/key.pem -in dns-catalog.json -out /tmp/sig.bin
+          openssl dgst -sha256 -sign /tmp/key.pem -out /tmp/sig.bin dns-catalog.json
           base64 -w0 /tmp/sig.bin > dns-catalog.sig
-          openssl pkeyutl -verify -rawin -pubin -inkey public-key.pem -in dns-catalog.json -sigfile /tmp/sig.bin
+          openssl dgst -sha256 -verify public-key.pem -signature /tmp/sig.bin dns-catalog.json
           rm -f /tmp/key.pem /tmp/sig.bin
       - name: Commit signature
         run: |
