@@ -1,6 +1,8 @@
 {
   "schema": 1,
-  "version": 20261212,
+  "version": 20261223,
+  "name": "Gemfloppe DNS",
+  "description": "Публичная подписка DNS-профилей для приложения Gemfloppe.",
   "entries": [
     {
       "id": "bezmezhau-sync",
@@ -16,8 +18,7 @@
       "ipv6": [],
       "plainIpv4": true,
       "site": null,
-      "note": "Рабочий вход для России",
-      "retired": false
+      "note": "DoH-резолвер Bezmezhau, адрес синхронизации."
     },
     {
       "id": "zapret",
@@ -31,8 +32,7 @@
       "ipv6": [],
       "plainIpv4": true,
       "site": "http://dns.zapret.moe/",
-      "note": "Только DoH с 03.11.2026. Зеркало: doh.osjcpjzipyb.click",
-      "retired": false
+      "note": "DoH-резолвер Zapret DNS. Зеркало: doh.osjcpjzipyb.click."
     },
     {
       "id": "bezmezhau",
@@ -49,8 +49,7 @@
       "ipv6": [],
       "plainIpv4": true,
       "site": "https://bezmezhau.com/setup",
-      "note": "ChatGPT, Spotify, Netflix; в России основной вход нестабилен — рабочий Bezmezhau sync",
-      "retired": false
+      "note": "DoH-резолвер Bezmezhau."
     },
     {
       "id": "geohide-eu",
@@ -72,8 +71,7 @@
       "ipv6": [],
       "plainIpv4": true,
       "site": null,
-      "note": "ChatGPT, Claude, Gemini, Grok",
-      "retired": false
+      "note": "DoH-резолвер GeoHide, узел EU (DE)."
     },
     {
       "id": "geohide-us",
@@ -92,8 +90,7 @@
       "ipv6": [],
       "plainIpv4": true,
       "site": null,
-      "note": "Сервисы с регионом США",
-      "retired": false
+      "note": "DoH-резолвер GeoHide, узел US."
     },
     {
       "id": "geohide-ru",
@@ -114,8 +111,7 @@
       "ipv6": [],
       "plainIpv4": true,
       "site": "https://status.dns.geohide.ru/ru",
-      "note": "Работают 37.230.192.51 и 46.8.158.6; часть адресов лежит",
-      "retired": false
+      "note": "DoH-резолвер GeoHide, узел RU. Доступны адреса 37.230.192.51 и 46.8.158.6."
     },
     {
       "id": "dns-ai",
@@ -135,8 +131,7 @@
       ],
       "plainIpv4": false,
       "site": "https://dns-ai.ru/",
-      "note": "ИИ-сервисы, блокировка рекламы и трекеров; зеркало cf.dns-ai.ru",
-      "retired": false
+      "note": "DoH-резолвер DNS-AI. Зеркало: cf.dns-ai.ru."
     },
     {
       "id": "wlrus",
@@ -153,8 +148,7 @@
       "ipv6": [],
       "plainIpv4": true,
       "site": "http://site.dns.wlrus.cfd",
-      "note": null,
-      "retired": false
+      "note": "DoH-резолвер WLRus DNS."
     },
     {
       "id": "dagami",
@@ -170,8 +164,7 @@
       "ipv6": [],
       "plainIpv4": true,
       "site": "https://dns.dagami.ru/",
-      "note": "ChatGPT, Claude, Gemini, Grok, Copilot, Cursor",
-      "retired": false
+      "note": "DoH-резолвер Dagami."
     },
     {
       "id": "dagami-luma",
@@ -187,8 +180,7 @@
       "ipv6": [],
       "plainIpv4": true,
       "site": "https://dns.dagami.ru/",
-      "note": "ИИ; Brawl Stars не подменяет",
-      "retired": false
+      "note": "DoH-резолвер Dagami Luma."
     },
     {
       "id": "comss",
@@ -211,8 +203,7 @@
       ],
       "plainIpv4": true,
       "site": "https://www.comss.ru/page.php?id=7315",
-      "note": "Brawl Stars, блокировка рекламы и фишинга; ИИ-сервисы больше не открывает",
-      "retired": false
+      "note": "DoH-резолвер Comss.one."
     },
     {
       "id": "comss-router",
@@ -230,8 +221,7 @@
       "ipv6": [],
       "plainIpv4": true,
       "site": "https://www.comss.ru/page.php?id=7315",
-      "note": "Brawl Stars и Clash of Clans; игровой маршрут Comss",
-      "retired": false
+      "note": "DoH-резолвер Comss Router."
     },
     {
       "id": "keyoneday",
@@ -245,8 +235,7 @@
       "ipv6": [],
       "plainIpv4": true,
       "site": "https://keyoneday.ru/dns.html",
-      "note": "В РФ работает только DoH; DoT и обычный DNS закрыты",
-      "retired": false
+      "note": "DoH-резолвер Keyoneday. Доступен только по DoH."
     },
     {
       "id": "geodema",
@@ -263,8 +252,7 @@
       "ipv6": [],
       "plainIpv4": true,
       "site": "https://dns.geodema.love/",
-      "note": "Brawl Stars, ChatGPT, Claude, Grok, Spotify, Cursor, Xbox",
-      "retired": false
+      "note": "DoH-резолвер Geodema Smart DNS."
     },
     {
       "id": "webshift",
@@ -280,8 +268,7 @@
       "ipv6": [],
       "plainIpv4": true,
       "site": "https://webshiftvpn.ru/dns",
-      "note": "Brawl Stars, Clash of Clans, ChatGPT, Claude, Xbox Live",
-      "retired": false
+      "note": "DoH-резолвер WebShift DNS."
     },
     {
       "id": "nullsproxy",
@@ -295,8 +282,7 @@
       "ipv6": [],
       "plainIpv4": true,
       "site": "https://gist.github.com/daniillnull/1536932781896e4bd3ae2759ae6035b6",
-      "note": "Обход гео-блокировки Supercell: Brawl Stars, Clash Royale, Clash of Clans.",
-      "retired": false
+      "note": "DoH-резолвер Null's Proxy DNS."
     },
     {
       "id": "malw",
@@ -316,8 +302,7 @@
       ],
       "plainIpv4": true,
       "site": null,
-      "note": null,
-      "retired": false
+      "note": "DoH-резолвер Malw."
     },
     {
       "id": "controld",
@@ -337,8 +322,7 @@
       ],
       "plainIpv4": true,
       "site": "https://controld.com/free-dns",
-      "note": "Без цензуры, DoH, без регистрации",
-      "retired": false
+      "note": "DoH-резолвер Control D, профиль p0.freedns."
     },
     {
       "id": "pereval",
@@ -354,25 +338,7 @@
       "ipv6": [],
       "plainIpv4": true,
       "site": "https://pereval.top",
-      "note": "Бесплатный тариф: IPv4, DoH и DoT",
-      "retired": false
-    },
-    {
-      "id": "magicdns",
-      "name": "MagicDNS",
-      "type": "DOH",
-      "address": "https://dns.magicdns.ru/dns-query",
-      "countryCode": "",
-      "dot": "dns.magicdns.ru",
-      "ipv4": [
-        "217.144.190.216",
-        "109.120.187.249"
-      ],
-      "ipv6": [],
-      "plainIpv4": false,
-      "site": "https://magicdns.ru/",
-      "note": "Переехал 04.11.2026; ChatGPT, Claude, Gemini, Grok, Cursor",
-      "retired": true
+      "note": "DoH, DoT и IPv4-резолвер Pereval, бесплатный тариф."
     }
   ]
 }

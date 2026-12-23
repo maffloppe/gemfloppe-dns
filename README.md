@@ -1,44 +1,97 @@
-# Gemfloppe DNS catalog
+# Gemfloppe DNS
 
-`dns-catalog.json` is the resolver list the Gemfloppe app reads at startup and once a day. The app verifies `dns-catalog.sig` with the RSA-2048 key in `public-key.pem`, caches the last good copy on the phone, and falls back to its bundled list when the fetch or the signature fails.
+Публичная подписка DNS-профилей для приложения Gemfloppe. Приложение не загружает этот файл автоматически: пользователь сам добавляет ссылку в DNS-режиме через «Добавить подписку».
 
-## Format
+## Ссылка для добавления
+
+```
+https://raw.githubusercontent.com/maffloppe/gemfloppe-dns/main/dns-catalog.json
+```
+
+Зеркало на случай недоступности raw.githubusercontent.com:
+
+```
+https://cdn.jsdelivr.net/gh/maffloppe/gemfloppe-dns@main/dns-catalog.json
+```
+
+## Что показывает приложение
+
+- Название подписки берётся из поля `name` в начале файла.
+- Описание подписки берётся из `description` и показывается под названием.
+- Текст из `announcement` (или `announce`) показывается как объявление, например «Завтра в 3:00 техработы». Если убрать поле из файла и обновить подписку, объявление исчезнет.
+- Название каждого профиля берётся из `name` записи.
+- Текст из `note` (или `description`) показывается в окне «Подробнее».
+- `countryCode` задаёт флаг, `type` и `address` — транспорт и адрес, `site` — ссылку на сайт провайдера.
+- Если провайдер отвечает заголовками `profile-update-interval`, `ETag` или `Last-Modified`, приложение учитывает их при обновлении.
+
+## Формат файла
 
 ```json
 {
   "schema": 1,
-  "version": 20261209,
+  "version": 20261223,
+  "name": "Gemfloppe DNS",
+  "description": "Публичная подписка DNS-профилей для приложения Gemfloppe.",
+  "announcement": "Завтра в 3:00 техработы",
   "entries": [
     {
-      "id": "geohide-eu",
-      "name": "GeoHide EU",
+      "id": "example-doh",
+      "name": "Example DNS",
       "type": "DOH",
-      "address": "https://eu.geohide.ru/dns-query",
+      "address": "https://dns.example/dns-query",
       "countryCode": "DE",
-      "dot": "eu.geohide.ru",
-      "dohUrl": null,
-      "ipv4": ["203.0.113.10"],
-      "ipv6": [],
+      "dot": "dns.example",
+      "ipv4": ["192.0.2.10"],
+      "ipv6": ["2001:db8::10"],
       "plainIpv4": true,
-      "site": "https://geohide.ru",
-      "note": "ChatGPT, Claude, Gemini, Grok",
-      "retired": false
+      "site": "https://dns.example/",
+      "note": "DoH-резолвер Example."
     }
   ]
 }
 ```
 
-`type` is `DOH`, `DOT` or `IPV4`. `retired: true` removes a built-in row from the shelf. User-added profiles are never touched.
+Верхние поля файла:
 
-## Signing
+- `schema` — всегда `1`;
+- `version` — номер версии подписки, увеличивайте при правках;
+- `name` — название подписки в приложении;
+- `description` — короткое описание подписки, необязательно;
+- `announcement` (или `announce`) — актуальное объявление для пользователей, необязательно. Например: «Завтра в 3:00 техработы».
 
-CI signs every change to `dns-catalog.json` with RSA-2048/SHA256 and the `DNS_CATALOG_SIGNING_KEY` secret, then commits `dns-catalog.sig`. The private key never enters this repository. To rotate the key, replace `public-key.pem`, update the app's embedded key, and set a new secret.
+Поля записи:
 
-The app reads both files from the GitHub contents API on branch `main`:
+- `id` — уникальный стабильный идентификатор внутри файла, без пробелов;
+- `name` — название профиля;
+- `type` — `DOH`, `DOT` или `IPV4`;
+- `address` — HTTPS-ссылка для DoH, хост (можно с портом) для DoT или IPv4-адрес;
+- `countryCode` — код страны из двух букв, необязательно;
+- `note` или `description` — описание для экрана сведений, необязательно;
+- `dot`, `dohUrl`, `ipv4`, `ipv6` — дополнительные адреса для переключения транспорта, необязательно;
+- `plainIpv4` — разрешать обычный IPv4 на 53-м порту;
+- `site` — HTTP- или HTTPS-ссылка на сайт провайдера, необязательно.
 
-```
-https://api.github.com/repos/maffloppe/gemfloppe-dns/contents/dns-catalog.json?ref=main
-https://api.github.com/repos/maffloppe/gemfloppe-dns/contents/dns-catalog.sig?ref=main
-```
+Ограничения приложения: не больше 256 записей, до 512 КБ файла, id до 80 символов, имя до 128, описание до 512, до 16 адресов в `ipv4` и `ipv6`. Файл отклоняется целиком, если в нём битый JSON, повторяется `id`, неверный тип или адрес, а для DoH указан HTTP или логин с паролем в URL. Поле `retired` приложение не читает: устаревшие записи нужно удалять из массива.
 
-with `Accept: application/vnd.github.raw`.
+## Как добавить или изменить провайдера
+
+1. Откройте `dns-catalog.json` и добавьте объект в массив `entries` или измените существующий.
+2. При необходимости поменяйте `description` или `announcement`, чтобы обновить описание или написать объявление пользователям.
+3. Убедитесь, что `id` не повторяется, а `type` и `address` проходят проверку.
+4. Увеличьте число в `version` — так проще видеть, что файл обновился.
+5. Проверьте синтаксис: `python -m json.tool dns-catalog.json`.
+6. Закоммитьте и отправьте изменение в `main`. В приложении нажмите кнопку обновления подписки.
+
+Старые файлы подписи и CI-подпись удалены: приложение больше не проверяет `dns-catalog.sig` и не использует `public-key.pem`.
+
+## Отказ от ответственности
+
+Это техническая подборка публичных адресов DNS-резолверов в формате подписки Gemfloppe.
+
+- Мы не являемся DNS-провайдером, не владеем серверами и не управляем ими.
+- Подписка не предназначена для обхода блокировок Роскомнадзора и иных ограничений, установленных законодательством РФ.
+- Мы не проверяем непрерывно доступность, скорость, безопасность, конфиденциальность, отсутствие фильтрации и пригодность резолверов для каких-либо целей.
+- Публикация адреса в списке не является рекомендацией, рекламой или гарантией качества.
+- Файл и данные предоставляются «как есть», без явных и подразумеваемых гарантий. Мы не отвечаем за действия провайдеров, изменение ими условий, сбои, блокировки, утрату данных, убытки и любые последствия использования подписки.
+- Пользователь сам проверяет законность использования выбранного резолвера в своей стране и соблюдает применимое законодательство, правила провайдера и права третьих лиц. Ответственность за использование подписки лежит на пользователе.
+- Если вы владелец сервиса и не хотите видеть свой адрес в списке, создайте issue или напишите администратору репозитория: запись удалим.
